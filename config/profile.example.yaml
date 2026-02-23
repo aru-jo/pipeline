@@ -1,0 +1,465 @@
+profile:
+  keywords:
+    - "software engineer"
+    - "senior software engineer"
+    - "backend engineer"
+    - "SDE II"
+    - "SDE III"
+    - "software development engineer"
+    - "platform engineer"
+    - "infrastructure engineer"
+
+  excluded_keywords:
+    - "iOS"
+    - "Android"
+    - "data scientist"
+    - "front-end only"
+    - "machine learning engineer"
+    - "ML engineer"
+    - "embedded"
+    - "firmware"
+
+  locations:
+    - "Seattle, WA"
+    - "Redmond, WA"
+    - "Bellevue, WA"
+    - "Kirkland, WA"
+    - "Vancouver, BC"
+    - "Bengaluru"
+    - "Bangalore"
+    - "Hyderabad"
+    - "Chennai"
+    - "Pune"
+    - "Gurgaon"
+    - "Gurugram"
+    - "Noida"
+    - "Mumbai"
+    - "Delhi"
+    - "India"
+    - "Remote"
+
+  excluded_companies: []
+
+  sources:
+    greenhouse:
+      enabled: true
+      interval_minutes: 30
+    lever:
+      enabled: true
+      interval_minutes: 30
+    amazon:
+      enabled: true
+      interval_minutes: 60
+    google:
+      enabled: true
+      interval_minutes: 60
+    microsoft:
+      enabled: true
+      interval_minutes: 60
+    meta:
+      enabled: true
+      interval_minutes: 60
+    workday:
+      enabled: true
+      interval_minutes: 120
+    ashby:
+      enabled: true
+      interval_minutes: 30
+    apple:
+      enabled: true
+      interval_minutes: 60
+    linkedin:
+      enabled: false
+      interval_minutes: 240
+    naukri:
+      enabled: false
+      interval_minutes: 240
+    instahyre:
+      enabled: false
+      interval_minutes: 240
+
+  companies:
+    # ── Greenhouse companies ──────────────────────────────────────────────────
+    - name: "Stripe"
+      domain: "stripe.com"
+      greenhouse_token: "stripe"
+
+    - name: "Databricks"
+      domain: "databricks.com"
+      greenhouse_token: "databricks"
+
+    - name: "Airbnb"
+      domain: "airbnb.com"
+      greenhouse_token: "airbnb"
+
+    - name: "Reddit"
+      domain: "reddit.com"
+      greenhouse_token: "reddit"
+
+    - name: "Figma"
+      domain: "figma.com"
+      greenhouse_token: "figma"
+
+    - name: "Coinbase"
+      domain: "coinbase.com"
+      greenhouse_token: "coinbase"
+
+    - name: "Lyft"
+      domain: "lyft.com"
+      greenhouse_token: "lyft"
+
+    - name: "Robinhood"
+      domain: "robinhood.com"
+      greenhouse_token: "robinhood"
+
+    - name: "DoorDash"
+      domain: "doordash.com"
+      greenhouse_token: "doordash"
+
+    - name: "Instacart"
+      domain: "instacart.com"
+      greenhouse_token: "instacart"
+
+    - name: "Twilio"
+      domain: "twilio.com"
+      greenhouse_token: "twilio"
+
+    - name: "Datadog"
+      domain: "datadoghq.com"
+      greenhouse_token: "datadog"
+
+    - name: "HashiCorp"
+      domain: "hashicorp.com"
+      greenhouse_token: "hashicorp"
+
+    - name: "Confluent"
+      domain: "confluent.io"
+      greenhouse_token: "confluent"
+
+    - name: "Snowflake"
+      domain: "snowflake.com"
+      greenhouse_token: "snowflake"
+
+    - name: "MongoDB"
+      domain: "mongodb.com"
+      greenhouse_token: "mongodb"
+
+    - name: "Elastic"
+      domain: "elastic.co"
+      greenhouse_token: "elastic"
+
+    - name: "PagerDuty"
+      domain: "pagerduty.com"
+      greenhouse_token: "pagerduty"
+
+    - name: "Cloudflare"
+      domain: "cloudflare.com"
+      greenhouse_token: "cloudflare"
+
+    - name: "GitLab"
+      domain: "gitlab.com"
+      greenhouse_token: "gitlab"
+
+    - name: "Plaid"
+      domain: "plaid.com"
+      greenhouse_token: "plaid"
+
+    - name: "Brex"
+      domain: "brex.com"
+      greenhouse_token: "brex"
+
+    - name: "Rippling"
+      domain: "rippling.com"
+      greenhouse_token: "rippling"
+
+    - name: "Faire"
+      domain: "faire.com"
+      greenhouse_token: "faire"
+
+    - name: "Benchling"
+      domain: "benchling.com"
+      greenhouse_token: "benchling"
+
+    - name: "Navan"
+      domain: "navan.com"
+      greenhouse_token: "navan"
+
+    - name: "Scale AI"
+      domain: "scale.com"
+      greenhouse_token: "scaleai"
+
+    - name: "Airtable"
+      domain: "airtable.com"
+      greenhouse_token: "airtable"
+
+    - name: "Asana"
+      domain: "asana.com"
+      greenhouse_token: "asana"
+
+    - name: "Amplitude"
+      domain: "amplitude.com"
+      greenhouse_token: "amplitude"
+
+    - name: "Mixpanel"
+      domain: "mixpanel.com"
+      greenhouse_token: "mixpanel"
+
+    - name: "Notion"
+      domain: "notion.so"
+      ashby_token: "notion"
+
+    # ── Lever companies ───────────────────────────────────────────────────────
+    - name: "Anduril"
+      domain: "anduril.com"
+      lever_team: "anduril"
+
+    - name: "Anthropic"
+      domain: "anthropic.com"
+      lever_team: "anthropic"
+
+    - name: "OpenAI"
+      domain: "openai.com"
+      greenhouse_token: "openai"
+
+    - name: "Canva"
+      domain: "canva.com"
+      greenhouse_token: "canva"
+
+    - name: "Carta"
+      domain: "carta.com"
+      greenhouse_token: "carta"
+
+    - name: "Gusto"
+      domain: "gusto.com"
+      greenhouse_token: "gusto"
+
+    - name: "Intercom"
+      domain: "intercom.com"
+      greenhouse_token: "intercom"
+
+    - name: "Linear"
+      domain: "linear.app"
+      ashby_token: "linear"
+
+    - name: "Ramp"
+      domain: "ramp.com"
+      ashby_token: "ramp"
+
+    - name: "Mercury"
+      domain: "mercury.com"
+      ashby_token: "mercury"
+
+    - name: "Retool"
+      domain: "retool.com"
+      ashby_token: "retool"
+
+    - name: "Vercel"
+      domain: "vercel.com"
+      greenhouse_token: "vercel"
+
+    - name: "Weights & Biases"
+      domain: "wandb.ai"
+      lever_team: "wandb"
+
+    - name: "Zapier"
+      domain: "zapier.com"
+      greenhouse_token: "zapier"
+
+    - name: "Segment"
+      domain: "segment.com"
+      greenhouse_token: "segment"
+
+    - name: "LaunchDarkly"
+      domain: "launchdarkly.com"
+      greenhouse_token: "launchdarkly"
+
+    - name: "Grafana Labs"
+      domain: "grafana.com"
+      greenhouse_token: "grafanalabs"
+
+    - name: "Cockroach Labs"
+      domain: "cockroachlabs.com"
+      greenhouse_token: "cockroachlabs"
+
+    - name: "DigitalOcean"
+      domain: "digitalocean.com"
+      greenhouse_token: "digitalocean"
+
+    - name: "Cloudinary"
+      domain: "cloudinary.com"
+      greenhouse_token: "cloudinary"
+
+    - name: "Zendesk"
+      domain: "zendesk.com"
+      greenhouse_token: "zendesk"
+
+    - name: "HubSpot"
+      domain: "hubspot.com"
+      greenhouse_token: "hubspot"
+
+    - name: "Atlassian"
+      domain: "atlassian.com"
+      greenhouse_token: "atlassian"
+
+    - name: "New Relic"
+      domain: "newrelic.com"
+      greenhouse_token: "newrelic"
+
+    - name: "Okta"
+      domain: "okta.com"
+      greenhouse_token: "okta"
+
+    - name: "Pendo"
+      domain: "pendo.io"
+      greenhouse_token: "pendo"
+
+    - name: "Sumo Logic"
+      domain: "sumologic.com"
+      greenhouse_token: "sumologic"
+
+    - name: "Postman"
+      domain: "postman.com"
+      greenhouse_token: "postman"
+
+    - name: "BrowserStack"
+      domain: "browserstack.com"
+      greenhouse_token: "browserstack"
+
+    - name: "Netflix"
+      domain: "netflix.com"
+      greenhouse_token: "netflix"
+
+    - name: "Uber"
+      domain: "uber.com"
+      greenhouse_token: "uber"
+
+    - name: "Pinterest"
+      domain: "pinterest.com"
+      greenhouse_token: "pinterest"
+
+    - name: "Snap"
+      domain: "snap.com"
+      greenhouse_token: "snap"
+
+    - name: "Block"
+      domain: "block.xyz"
+      greenhouse_token: "block"
+
+    - name: "Shopify"
+      domain: "shopify.com"
+      greenhouse_token: "shopify"
+
+    - name: "Dropbox"
+      domain: "dropbox.com"
+      greenhouse_token: "dropbox"
+
+    - name: "Roblox"
+      domain: "roblox.com"
+      greenhouse_token: "roblox"
+
+    - name: "Waymo"
+      domain: "waymo.com"
+      greenhouse_token: "waymo"
+
+    - name: "Duolingo"
+      domain: "duolingo.com"
+      greenhouse_token: "duolingo"
+
+    - name: "Discord"
+      domain: "discord.com"
+      greenhouse_token: "discord"
+
+    - name: "Palantir"
+      domain: "palantir.com"
+      greenhouse_token: "palantir"
+
+    - name: "Twitch"
+      domain: "twitch.tv"
+      greenhouse_token: "twitch"
+
+    - name: "Cruise"
+      domain: "getcruise.com"
+      greenhouse_token: "cruise"
+
+    # ── Workday companies ─────────────────────────────────────────────────────
+    - name: "Salesforce"
+      domain: "salesforce.com"
+      workday_subdomain: "salesforce"
+      workday_domain: "wd12"
+      workday_site: "External_Career_Site"
+
+    - name: "ServiceNow"
+      domain: "servicenow.com"
+      # ATS: SmartRecruiters (not Workday) — no scraper yet
+
+    - name: "Workday"
+      domain: "workday.com"
+      workday_subdomain: "workday"
+      workday_domain: "wd5"
+      workday_site: "Workday"
+
+    - name: "Adobe"
+      domain: "adobe.com"
+      workday_subdomain: "adobe"
+      workday_domain: "wd5"
+      workday_site: "external_experienced"
+
+    - name: "Broadcom"
+      domain: "broadcom.com"
+      workday_subdomain: "broadcom"
+      workday_site: "External_Career"
+
+    - name: "Palo Alto Networks"
+      domain: "paloaltonetworks.com"
+      # ATS: SmartRecruiters (not Workday) — no scraper yet
+
+    - name: "Intuit"
+      domain: "intuit.com"
+      # ATS: Avature (not Workday) — no scraper yet
+
+    - name: "Workiva"
+      domain: "workiva.com"
+      workday_subdomain: "workiva"
+      workday_domain: "wd503"
+      workday_site: "careers"
+
+    - name: "Veeva Systems"
+      domain: "veeva.com"
+      lever_team: "veeva"
+
+    - name: "Cisco"
+      domain: "cisco.com"
+      workday_subdomain: "cisco"
+      workday_domain: "wd5"
+      workday_site: "Cisco_Careers"
+
+    - name: "Nvidia"
+      domain: "nvidia.com"
+      workday_subdomain: "nvidia"
+      workday_domain: "wd5"
+      workday_site: "NVIDIAExternalCareerSite"
+
+    - name: "Zoom"
+      domain: "zoom.us"
+      workday_subdomain: "zoom"
+      workday_domain: "wd5"
+      workday_site: "Zoom"
+
+    - name: "PayPal"
+      domain: "paypal.com"
+      workday_subdomain: "paypal"
+      workday_site: "jobs"
+
+    - name: "Qualcomm"
+      domain: "qualcomm.com"
+      # ATS: Eightfold AI (careers.qualcomm.com) — no scraper yet
+
+    - name: "Intel"
+      domain: "intel.com"
+      workday_subdomain: "intel"
+
+    - name: "eBay"
+      domain: "ebay.com"
+      workday_subdomain: "ebay"
+      workday_domain: "wd5"
+      workday_site: "apply"
