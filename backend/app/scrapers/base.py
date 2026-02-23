@@ -89,7 +89,7 @@ class BaseScraper(ABC):
 
     # ── Context manager support ───────────────────────────────────────────────
 
-    async def __aenter__(self) -> "BaseScraper":
+    async def __aenter__(self) -> BaseScraper:
         return self
 
     async def __aexit__(self, *_: Any) -> None:

@@ -30,8 +30,9 @@ class WorkdayScraper(BaseScraper):
     SCRAPE_INTERVAL_MINUTES = 120
 
     async def fetch_jobs(self) -> AsyncGenerator[RawJob, None]:
-        from app.config import get_profile
         from playwright.async_api import async_playwright
+
+        from app.config import get_profile
 
         profile = get_profile()
         companies = [c for c in profile.get("companies", []) if c.get("workday_subdomain")]

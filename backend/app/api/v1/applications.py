@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.database import get_db
-from app.models.application import ApplicationEvent, ApplicationStatus, UserApplication
+from app.models.application import ApplicationEvent, UserApplication
 from app.schemas.application import ApplicationCreate, ApplicationRead, ApplicationUpdate
 
 router = APIRouter()
@@ -30,7 +30,6 @@ async def list_applications(
     status: list[str] | None = None,
 ) -> list[ApplicationRead]:
     from app.models.job import Job
-    from app.models.company import Company
     stmt = (
         select(UserApplication)
         .options(

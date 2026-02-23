@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import jobs, companies, applications, sources, events
+from app.api.v1 import applications, companies, events, jobs, sources
 
 router = APIRouter(prefix="/api/v1")
 

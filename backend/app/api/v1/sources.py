@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC
 from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
@@ -61,7 +62,7 @@ async def trigger_run(
 
 @router.get("/stats/summary")
 async def stats_summary(db: Annotated[AsyncSession, Depends(get_db)]) -> dict:
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime
 
     from sqlalchemy import func
 
@@ -70,7 +71,7 @@ async def stats_summary(db: Annotated[AsyncSession, Depends(get_db)]) -> dict:
     total_jobs = (await db.execute(select(func.count(Job.id)))).scalar_one()
     active_jobs = (await db.execute(select(func.count(Job.id)).where(Job.is_active.is_(True)))).scalar_one()
 
-    today = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
     jobs_today = (
         await db.execute(select(func.count(Job.id)).where(Job.first_seen_at >= today))
     ).scalar_one()

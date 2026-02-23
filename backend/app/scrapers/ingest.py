@@ -5,7 +5,7 @@ This is the glue layer between scrapers and the database.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import structlog
@@ -77,7 +77,7 @@ async def ingest_raw_job(
         result = await session.execute(select(Job).where(Job.fingerprint == fingerprint))
         existing = result.scalar_one_or_none()
         if existing:
-            existing.last_seen_at = datetime.now(timezone.utc)
+            existing.last_seen_at = datetime.now(UTC)
             existing.is_active = True
         return existing, False
 

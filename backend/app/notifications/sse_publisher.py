@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
-from typing import Any
+from datetime import UTC, datetime
 
 import structlog
 
@@ -25,7 +24,7 @@ async def publish_new_job(job_id: int, title: str, company_name: str, location: 
             "title": title,
             "company": company_name,
             "location": location,
-            "ts": datetime.now(timezone.utc).isoformat(),
+            "ts": datetime.now(UTC).isoformat(),
         }
     )
     try:
@@ -42,7 +41,7 @@ async def publish_scrape_complete(source_name: str, jobs_found: int) -> None:
             "type": "scrape_complete",
             "source": source_name,
             "jobs_found": jobs_found,
-            "ts": datetime.now(timezone.utc).isoformat(),
+            "ts": datetime.now(UTC).isoformat(),
         }
     )
     try:

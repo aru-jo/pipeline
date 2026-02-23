@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
@@ -12,7 +12,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.database import get_db
-from app.models.application import UserApplication
 from app.models.job import Job
 from app.schemas.job import JobDetail, JobListItem, JobListResponse
 
@@ -66,7 +65,7 @@ async def list_jobs(
             | func.lower(Company.name).contains(q.lower())
         )
     if since_days:
-        cutoff = datetime.now(timezone.utc) - timedelta(days=since_days)
+        cutoff = datetime.now(UTC) - timedelta(days=since_days)
         stmt = stmt.where(Job.first_seen_at >= cutoff)
 
     # Count total

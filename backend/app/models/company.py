@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Integer, String, Text, func
+from sqlalchemy import DateTime, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -36,7 +36,7 @@ class Company(Base):
     )
 
     # Relationships
-    jobs: Mapped[list["Job"]] = relationship("Job", back_populates="company", lazy="select")
+    jobs: Mapped[list[Job]] = relationship("Job", back_populates="company", lazy="select")
 
     def __repr__(self) -> str:
         return f"<Company {self.name!r}>"

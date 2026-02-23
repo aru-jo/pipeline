@@ -47,8 +47,8 @@ class UserApplication(Base):
     )
 
     # Relationships
-    job: Mapped["Job"] = relationship("Job", back_populates="application", lazy="joined")
-    events: Mapped[list["ApplicationEvent"]] = relationship(
+    job: Mapped[Job] = relationship("Job", back_populates="application", lazy="joined")
+    events: Mapped[list[ApplicationEvent]] = relationship(
         "ApplicationEvent", back_populates="application", lazy="select",
         order_by="ApplicationEvent.created_at", cascade="all, delete-orphan"
     )
@@ -80,4 +80,4 @@ class ApplicationEvent(Base):
     )
 
     # Relationships
-    application: Mapped["UserApplication"] = relationship("UserApplication", back_populates="events")
+    application: Mapped[UserApplication] = relationship("UserApplication", back_populates="events")

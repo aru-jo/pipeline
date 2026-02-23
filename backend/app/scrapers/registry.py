@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 logger = structlog.get_logger(__name__)
 
-_registry: dict[str, type["BaseScraper"]] = {}
+_registry: dict[str, type[BaseScraper]] = {}
 
 
 def _discover() -> None:
@@ -34,7 +34,7 @@ def _discover() -> None:
             logger.exception("Failed to import scraper module", module=full_name)
 
 
-def register(cls: type["BaseScraper"]) -> type["BaseScraper"]:
+def register(cls: type[BaseScraper]) -> type[BaseScraper]:
     """Class decorator — called automatically by BaseScraper subclasses."""
     name = getattr(cls, "SOURCE_NAME", None)
     if name:
@@ -43,13 +43,13 @@ def register(cls: type["BaseScraper"]) -> type["BaseScraper"]:
     return cls
 
 
-def get_scraper(name: str) -> type["BaseScraper"] | None:
+def get_scraper(name: str) -> type[BaseScraper] | None:
     if not _registry:
         _discover()
     return _registry.get(name)
 
 
-def all_scrapers() -> dict[str, type["BaseScraper"]]:
+def all_scrapers() -> dict[str, type[BaseScraper]]:
     if not _registry:
         _discover()
     return dict(_registry)

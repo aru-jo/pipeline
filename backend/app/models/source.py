@@ -63,7 +63,7 @@ class Source(Base):
     )
 
     # Relationships
-    jobs: Mapped[list["Job"]] = relationship("Job", back_populates="source", lazy="select")
+    jobs: Mapped[list[Job]] = relationship("Job", back_populates="source", lazy="select")
 
     def __repr__(self) -> str:
         return f"<Source {self.name!r}>"

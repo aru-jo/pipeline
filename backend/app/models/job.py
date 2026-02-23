@@ -4,9 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import (
-    Boolean, DateTime, ForeignKey, Integer, String, Text, func
-)
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -56,9 +54,9 @@ class Job(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true", index=True)
 
     # Relationships
-    company: Mapped["Company"] = relationship("Company", back_populates="jobs", lazy="joined")
-    source: Mapped["Source"] = relationship("Source", back_populates="jobs", lazy="joined")
-    application: Mapped["UserApplication | None"] = relationship(
+    company: Mapped[Company] = relationship("Company", back_populates="jobs", lazy="joined")
+    source: Mapped[Source] = relationship("Source", back_populates="jobs", lazy="joined")
+    application: Mapped[UserApplication | None] = relationship(
         "UserApplication", back_populates="job", uselist=False, lazy="select"
     )
 

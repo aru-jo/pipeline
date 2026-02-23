@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC
+
 import structlog
 
 logger = structlog.get_logger(__name__)
@@ -9,7 +11,9 @@ logger = structlog.get_logger(__name__)
 
 async def run_source_by_name(source_type: str) -> None:
     """Run a scraper by its source type name and ingest results."""
-    from datetime import datetime, timezone
+    from datetime import datetime
+
+    from sqlalchemy import select
 
     from app.config import get_profile
     from app.database import AsyncSessionLocal
@@ -17,7 +21,6 @@ async def run_source_by_name(source_type: str) -> None:
     from app.notifications.sse_publisher import publish_scrape_complete
     from app.scrapers.ingest import ingest_raw_job
     from app.scrapers.registry import get_scraper
-    from sqlalchemy import select
 
     scraper_cls = get_scraper(source_type)
     if scraper_cls is None:
@@ -68,7 +71,7 @@ async def run_source_by_name(source_type: str) -> None:
                 source.last_run_status = RunStatus.ERROR
                 source.last_error_message = str(exc)
                 source.consecutive_failures += 1
-                source.last_run_at = datetime.now(timezone.utc)
+                source.last_run_at = datetime.now(UTC)
             await session.commit()
         return
 
@@ -79,7 +82,7 @@ async def run_source_by_name(source_type: str) -> None:
         if source:
             source.last_run_status = RunStatus.OK if errors == 0 else RunStatus.ERROR
             source.last_run_jobs_found = jobs_found
-            source.last_run_at = datetime.now(timezone.utc)
+            source.last_run_at = datetime.now(UTC)
             source.consecutive_failures = 0
             source.last_error_message = None
         await session.commit()
