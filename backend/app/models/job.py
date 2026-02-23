@@ -2,12 +2,23 @@
 
 from __future__ import annotations
 
+import enum
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
+
+
+class LocationNormalized(str, enum.Enum):
+    SEATTLE = "seattle"
+    VANCOUVER = "vancouver"
+    BENGALURU = "bengaluru"
+    HYDERABAD = "hyderabad"
+    CHENNAI = "chennai"
+    REMOTE = "remote"
+    OTHER = "other"
 
 
 class Job(Base):
